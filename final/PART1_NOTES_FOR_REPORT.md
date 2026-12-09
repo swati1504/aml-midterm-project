@@ -61,8 +61,16 @@ In the midterm ablation, that `hist` block was the single most useful feature (r
 
 ## Q2. Pretrained HINT on the test set
 
-**TO FILL IN:** HINT Part 1 Kaggle log loss = ______ vs midterm **0.59274**.
-Also set `KAGGLE['HINT pretrained']` in `part1_analysis.ipynb` and copy `hint_part1_submission.csv` to `final/outputs/`. The notebook then produces:
+| Model | Test log loss (Kaggle, public LB) |
+|---|---|
+| Pretrained HINT (Phase I/II/III checkpoints, no retraining) | **0.61076** |
+| Midterm Part 2 final model (stack + year trend) | **0.59274** |
+| Midterm stack without year trend (diagnostic) | 0.59799 |
+
+- HINT is **0.018 log loss worse** than our midterm model, and worse even than the midterm stack without its year trend.
+- **Caveat:** each public leaderboard scores about 50% of the test set. Both competitions use the same 1,500 test trials, but the public halves may differ, so treat the gap as approximate.
+
+`part1_analysis.ipynb` (with `hint_part1_submission.csv` in `final/outputs/`) produces:
 - `outputs/p1q2_hint_vs_midterm_test.csv`: per phase, the mean and SD of predicted success for each model, their rank correlation (Spearman), agreement at 0.5, and the train+val and 2012–13 base rates.
 - `figures/p1q2_hint_vs_midterm.png`: HINT vs midterm scatter per phase.
 - A table of mean predicted success by start year, to check whether either model follows the rising success rate.
@@ -83,7 +91,7 @@ Also set `KAGGLE['HINT pretrained']` in `part1_analysis.ipynb` and copy `hint_pa
 - **Neither model rises with start year within 2014–18.** The midterm's year trend is capped at 2013, so it shifts the level up, not the slope.
   The 2019–21 cells have only a handful of trials each and are noise.
 
-What to look for in the discussion (check each against the numbers once they're in):
+Why HINT loses (the points to argue in the report; the first two are backed by the table above):
 - **Base rates and time shift.** Success rates rise steeply with start year (Phase III: 48% for ≤2004 trials vs 89% for 2012–13), and the test set is 2014–2021.
   HINT has no time input and was trained on its own benchmark. If its mean predicted success per phase sits well below the recent base rates, that alone costs log loss.
   The midterm's year trend was worth 0.0053 test log loss (0.59799 → 0.59274).
