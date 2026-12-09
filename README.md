@@ -27,3 +27,14 @@ PART2_NOTES_FOR_REPORT.md         # Part 2 numbers, methods & insights for the w
 4. Outputs land in `figures/` and `outputs/`.
 
 Note: if the repo lives in iCloud Drive, macOS may evict `data/*.csv` to placeholders; set `P2_DATA_DIR` to a local copy.
+
+## Final project, Part 1 (`final/`)
+```
+final/
+  part1_step0_reproduce_midterm.ipynb   # re-runs the Midterm Part 2 final model on train -> val predictions (~3 min CPU)
+  HINT_Final_Project_filled.ipynb       # course HINT notebook, data conversion filled in (run in Colab)
+  part1_analysis.ipynb                  # Q3 stopping-reason errors, Q4 metrics beyond log loss, Q2 HINT vs midterm
+  figures/  outputs/                    # p1q*_ = Final Part 1
+  PART1_NOTES_FOR_REPORT.md             # numbers, methods and insights for the write-up
+```
+Put the Final Part 1 Kaggle CSVs in `data/` (repo root, git-ignored), then run step0 before the analysis notebook.

@@ -1,0 +1,6 @@
+,n (Part 1 labels),error (Part 1 labels),n (ground truth),error (ground truth)
+Safety,27.0,0.37,21.0,0.286
+Funding,8.0,0.0,9.0,0.333
+Efficacy,24.0,0.625,20.0,0.7
+Recruitment,130.0,0.3,135.0,0.311
+Other,40.0,0.575,34.0,0.5

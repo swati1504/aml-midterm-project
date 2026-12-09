@@ -1,0 +1,6 @@
+reason,n_true,n_pred,precision,recall
+Safety,18,24,0.75,1.0
+Funding,7,6,0.667,0.571
+Efficacy,20,24,0.75,0.9
+Recruitment,116,111,0.982,0.94
+Other,29,35,0.6,0.724
