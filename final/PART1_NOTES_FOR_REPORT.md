@@ -67,6 +67,22 @@ Also set `KAGGLE['HINT pretrained']` in `part1_analysis.ipynb` and copy `hint_pa
 - `figures/p1q2_hint_vs_midterm.png`: HINT vs midterm scatter per phase.
 - A table of mean predicted success by start year, to check whether either model follows the rising success rate.
 
+**Test-set comparison** (HINT run 2026-12-09 in Colab; `outputs/hint_part1_submission.csv`, `outputs/p1q2_hint_vs_midterm_test.csv`):
+
+| Phase | Midterm mean P(success) | HINT mean P(success) | Midterm SD | HINT SD | Spearman (midterm vs HINT) | Agree at 0.5 | Train+val success rate | 2012–13 success rate |
+|---|---|---|---|---|---|---|---|---|
+| I | 0.61 | **0.49** | 0.16 | 0.13 | 0.55 | 68% | 0.57 | 0.66 |
+| II | 0.55 | 0.55 | 0.18 | 0.15 | 0.67 | 74% | 0.48 | 0.63 |
+| III | 0.76 | 0.71 | 0.15 | 0.19 | 0.74 | 84% | 0.65 | 0.90 |
+
+- **HINT predicts lower success in Phase I (0.49) and Phase III (0.71) than our model.** In Phase I it is even below the all-years training rate (0.57), while recent trials succeed about 66% of the time.
+  If the rise in success rates continues into 2014–21, HINT's base rate is too low there, and log loss punishes that on every Phase I trial.
+- **The two models rank trials only moderately alike** (Spearman 0.55 / 0.67 / 0.74). They disagree at 0.5 on 32% of Phase I trials, so they use different signals.
+  Phase I is where HINT's per-phase training data is smallest, and where our pooled model borrows from Phase II.
+- **HINT's Phase I predictions are less spread out** (SD 0.13): less confident there, which limits the log-loss damage when it is wrong.
+- **Neither model rises with start year within 2014–18.** The midterm's year trend is capped at 2013, so it shifts the level up, not the slope.
+  The 2019–21 cells have only a handful of trials each and are noise.
+
 What to look for in the discussion (check each against the numbers once they're in):
 - **Base rates and time shift.** Success rates rise steeply with start year (Phase III: 48% for ≤2004 trials vs 89% for 2012–13), and the test set is 2014–2021.
   HINT has no time input and was trained on its own benchmark. If its mean predicted success per phase sits well below the recent base rates, that alone costs log loss.
